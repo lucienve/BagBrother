@@ -11,7 +11,7 @@ local Items = Addon.Parented:NewClass('ItemGroup', 'Frame')
 
 function Items:New(parent, bags)
 	local f = self:Super(Items):New(parent)
-	f.buttons, f.byBag = {}, {}
+	f.buttons, f.previous, f.byBag = {}, {}, {}
 	f.bags = {}
 
 	for i, bag in ipairs(bags) do
@@ -90,8 +90,9 @@ function Items:Update()
 end
 
 function Items:Layout()
-	self:ForAll('Hide')
-	wipe(self.buttons)
+	-- Swapchain
+	local previous = self.buttons
+	self.buttons, self.previous = self.previous, previous
 
 	-- Group slots
 	local profile = self:GetProfile()
@@ -154,6 +155,13 @@ function Items:Layout()
 
 		x = x + 1
 	end
+
+	for _, button in ipairs(previous) do
+		if self.buttons[button.index] ~= button then
+			button:Hide()
+		end
+	end
+	wipe(previous)
 
 	-- Resize grid
 	local width, height = max(columns * size * scale, 1), max((y+1) * size * scale, 1)
