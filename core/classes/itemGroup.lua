@@ -11,7 +11,7 @@ local Items = Addon.Parented:NewClass('ItemGroup', 'Frame')
 
 function Items:New(parent, bags)
 	local f = self:Super(Items):New(parent)
-	f.buttons, f.previous, f.byBag = {}, {}, {}
+	f.buttons, f.byBag = {}, {}
 	f.bags = {}
 
 	for i, bag in ipairs(bags) do
@@ -92,7 +92,7 @@ end
 function Items:Layout()
 	-- Swapchain
 	local previous = self.buttons
-	self.buttons, self.previous = self.previous, previous
+	self.buttons = {}
 
 	-- Group slots
 	local profile = self:GetProfile()
