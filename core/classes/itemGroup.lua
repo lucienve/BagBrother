@@ -90,9 +90,8 @@ function Items:Update()
 end
 
 function Items:Layout()
-	-- Swapchain
-	local previous = self.buttons
-	self.buttons = {}
+	local unused = tInvert(self.buttons)
+	wipe(self.buttons)
 
 	-- Group slots
 	local profile = self:GetProfile()
@@ -122,6 +121,7 @@ function Items:Layout()
 					button:Show()
 
 					slots[slot] = button
+					unused[button] = nil
 					tinsert(self.buttons, button)
 				end
 			end
@@ -149,19 +149,16 @@ function Items:Layout()
 			x, y = 0, y + 1
 		end
 
-		button:SetPoint('TOPLEFT', self, 'TOPLEFT', size * (transposed and y or x), -size * (transposed and x or y))
+		button:SetPoint('TOPRIGHT', self, 'TOPLEFT', size * (transposed and y or x) + button:GetWidth(), -size * (transposed and x or y))
 		button:SetScale(scale)
 		button.index = i
 
 		x = x + 1
 	end
 
-	for _, button in ipairs(previous) do
-		if self.buttons[button.index] ~= button then
-			button:Hide()
-		end
+	for button in pairs(unused) do
+		button:Hide()
 	end
-	wipe(previous)
 
 	-- Resize grid
 	local width, height = max(columns * size * scale, 1), max((y+1) * size * scale, 1)
