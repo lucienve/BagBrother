@@ -9,8 +9,6 @@ local C = LibStub('C_Everywhere').Bank
 local Sushi = LibStub('Sushi-3.2')
 
 local Bag = Addon.Bag:NewClass('BankBag', 'CheckButton')
-Bag.Settings = CreateFrame('Frame', nil, nil, C.CanPurchaseBankTab and 'BankPanelTabSettingsMenuTemplate')
-Bag.Settings:Hide()
 Bag.Proxies = {
 	generic = BankPanel and BankPanel.PurchasePrompt.TabCostFrame.PurchaseButton,
 	account = AccountBankPanel and AccountBankPanel.PurchasePrompt.TabCostFrame.PurchaseButton,
@@ -124,13 +122,16 @@ function Bag:ShowMenu()
 	if not self.name then
 		self:Super(Bag):ShowMenu()
 	else
-		self.Settings:SetParent(self.frame)
-		self.Settings:SetPoint('TOPLEFT', self.frame, 'TOPRIGHT')
-		self.Settings:TriggerEvent(BankPanelTabSettingsMenuMixin.Event.OpenTabSettingsRequested, self:GetInfo())
+		Bag.Settings = Bag.Settings or CreateFrame('Frame', nil, nil, C.CanPurchaseBankTab and 'BankPanelTabSettingsMenuTemplate')
+		Bag.Settings.SetSelectedTab = self.SetSelectedTab
+		
+		Bag.Settings:SetParent(self.frame)
+		Bag.Settings:SetPoint('TOPLEFT', self.frame, 'TOPRIGHT')
+		Bag.Settings:TriggerEvent(BankPanelTabSettingsMenuMixin.Event.OpenTabSettingsRequested, self:GetInfo())
 	end
 end
 
-function Bag.Settings:SetSelectedTab(data)
+function Bag:SetSelectedTab(data)
 	self.selectedTabData = data
 	if self:IsShown() then
 		self:Update()
