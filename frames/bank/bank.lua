@@ -13,6 +13,10 @@ Bank.ItemGroup = Addon.BankItemGroup
 Bank.MoneyFrame = Addon.AccountMoney
 Bank.BagButton = Addon.BankBag
 Bank.Bags = Addon.BankBags
+Bank.MenuButtons = {
+	function(f) return f.profile.bagToggle and f:GetWidget('BagToggle') end,
+	function(f) return Addon.DepositButton and f.profile.deposit and f:GetWidget('DepositButton') end
+}
 
 
 --[[ General API  ]]--
@@ -34,13 +38,6 @@ function Bank:OnHide()
 	end
 	
 	C.Bank.CloseBankFrame()
-end
-
-function Bank:GetExtraButtons()
-	return {
-		self.profile.bagToggle and self:GetWidget('BagToggle'),
-		Addon.DepositButton and self.profile.deposit and self:GetWidget('DepositButton')
-	}
 end
 
 do

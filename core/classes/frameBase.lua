@@ -118,10 +118,6 @@ function Frame:GetWidget(key, ...)
 	return widget
 end
 
-function Frame:GetExtraButtons()
-	return Addon.None
-end
-
 
 --[[ Filtering ]]--
 

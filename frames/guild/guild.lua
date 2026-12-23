@@ -12,9 +12,10 @@ Guild.PickupItem = PickupGuildBankItem
 Guild.NoGuild = setmetatable({name=RED_FONT_COLOR:WrapTextInColorCode(ERR_GUILD_PLAYER_NOT_IN_GUILD), address='', isguild=true, cache = {}}, {__index = Addon.player})
 Guild.CloseSound = SOUNDKIT.GUILD_VAULT_CLOSE
 Guild.OpenSound = SOUNDKIT.GUILD_VAULT_OPEN
-Guild.MoneyFrame = Addon.GuildMoney
+Guild.MenuButtons = Addon.LogToggle.Set
 Guild.ItemGroup = Addon.GuildItemGroup
 Guild.BagButton = Addon.GuildTab
+Guild.MoneyFrame = Addon.GuildMoney
 Guild.IsThrottled = true
 Guild.Title = '%s'
 Guild.Bags = {}
@@ -32,8 +33,7 @@ function Guild:New(id)
 	log:SetPoint('BOTTOMRIGHT', -10, 35)
 	log:SetPoint('TOPLEFT', 10, -70)
 	log:Hide()
-
-	f.LogToggles = Addon.LogToggle:NewSet(f)
+	
 	f.Log = log
 	return f
 end
@@ -93,5 +93,4 @@ function Guild:IsShowingBag(bag)
 	return bag == GetCurrentGuildBankTab()
 end
 
-function Guild:GetExtraButtons() return self.LogToggles end
 function Guild:AreBagsShown() return true end

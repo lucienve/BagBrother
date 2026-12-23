@@ -11,6 +11,7 @@ Frame.Title = LibStub('AceLocale-3.0'):GetLocale(ADDON).TitleBags
 Frame.ItemGroup = Addon.InventoryItemGroup
 Frame.BagButton = Addon.Bag
 Frame.Bags = Addon.InventoryBags
+Frame.MenuButtons = { function(f) return f.profile.bagToggle and f:GetWidget('BagToggle') end }
 Frame.MainMenuButtons = {
 	MainMenuBarBackpackButton,
 	CharacterBag0Slot, CharacterBag1Slot, CharacterBag2Slot, CharacterBag3Slot
@@ -53,10 +54,6 @@ end
 
 
 --[[ API ]]--
-
-function Frame:GetExtraButtons()
-	return {self.profile.bagToggle and self:GetWidget('BagToggle')}
-end
 
 if C.SortBags then
 	function Frame:ServerSort()
